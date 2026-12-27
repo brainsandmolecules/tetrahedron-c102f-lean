@@ -3,6 +3,8 @@ Copyright (c) 2026 Anders Houlberg (original D = 15 framework).
 Adapted and generated for degree D = 19 (2D = 38) by Felix Kamieth (2026).
 Released under CC-BY-NC-SA-4.0 license as described in the file LICENSE.
 -/
+module
+
 import Solution
 
 /-!
