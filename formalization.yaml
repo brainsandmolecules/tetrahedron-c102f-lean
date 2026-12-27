@@ -1,0 +1,194 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound on the 3D Translative Packing Density of the Regular Tetrahedron (delta_T(T) <= 367384240 / 1000000000)"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Felix Kamieth
+    (adapting Anders Houlberg's CC-BY-NC-SA-4.0 D=15 Cohn-Elkies framework to degree
+    2D=38 with exact 1-split Chart 2 verification) proving delta_T(T) <= 367384240 / 1000000000
+    (0.367384240) for the 3D translative packing density of the regular tetrahedron T in R^3,
+    strictly improving Tir (2026, 0.367419733), Anders Houlberg (2026 Palomar, 0.367565074),
+    Alexander Puetz (University of Cologne, 2016, 0.368333384), and Dostert, Guzman,
+    de Oliveira Filho, and Vallentin (DCG 2017, 0.374568355), closing 99.48% of Dostert
+    et al.'s gap to the conjectured optimal density 18/49 (approx. 0.367346939).
+    The formalization verifies a degree-38 B_3-invariant polynomial-Gaussian witness
+    (s = 21/20, 644 Gram rows across 10 irrep blocks, 314 even-Hermite orbits) in pure
+    exact integer arithmetic: 10 PSD Gram blocks certified via scaled integer Cholesky
+    (S = 2^42, DEN = 1) with exact residual diagonal dominance, 80 1D-Kronecker polynomial
+    identities (40 Gram checks at W = 2^149 and 40 Hermite-to-monomial checks at W = 2^140),
+    a checkpointed degree-19 exact-Nat 2D-simplex x 1D-interval (Delta_2 x [0,1])
+    triangular-radial Bernstein subdivision tree on Chart 1 (441 checkpoints, 289 leaves,
+    y_0 >= 21/10; the companion JSON certificate certifies the same polynomial P via a
+    602-leaf [0,1]^3 tensor Bernstein tree), and an exact 1-split 3D-simplex negativity
+    proof on Chart 2 (21,320 degree-38 coefficients across the (lambda_1, lambda_2) edge
+    bisection, all <= -1), with zero sorry in Solution, zero native_decide, zero
+    floating-point arithmetic, and standard axioms only.
+  authors:
+    - "Felix Kamieth"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "Felix Kamieth"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.OC"
+    - "math.CA"
+  msc2020:
+    - "52C17"
+    - "52A15"
+    - "90C22"
+
+sources:
+  - title: "A Formally Verified Upper Bound delta_T(T) <= 367565074/1000000000 for the 3D Translative Packing Density of the Regular Tetrahedron in Lean 4"
+    authors:
+      - "Anders Houlberg"
+    id: "https://doi.org/10.5281/zenodo.25543641"
+    type: "other"
+    location: "Full repository (Challenge.lean, Solution.lean, Tet/*.lean)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Adapts Anders Houlberg's CC-BY-NC-SA-4.0 Lean 4.36.0 Cohn-Elkies analytic chain
+      (Tet.Defs, Tet.CholeskyNat, Tet.HermiteFourier, Tet.CohnElkies, Tet.Geometry,
+      Tet.PackingBound, Tet.PolyInterp, Tet.BernsteinNat, Tet.BernsteinTree, Tet.Kronecker)
+      and generalizes Tet.GramCore, Tet.BernBridge, and Tet.Chart2Core from degree D=15 (2D=30)
+      to degree D=19 (2D=38) with an exact 1-split Chart 2 simplex verifier.
+  - title: "Certified Semidefinite Bounds for Three-Dimensional Translative Polytope Packings"
+    authors:
+      - "Anders Houlberg"
+    id: "https://doi.org/10.5281/zenodo.25494357"
+    type: "paper"
+    location: "SDP methodology and tetrahedral packing formulation"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Companion SDP methodology paper for [Hou2026-102f]."
+  - title: "Degree 34 zero-float Cohn-Elkies upper bound C_102f <= 367419733/1000000000 for translative packing of regular tetrahedra"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/theslyprofessor/opt-certs-2026-12/tree/2c23ad9e8aaf3cea253842fe8b0950d6d6e2f8d3/C_102f_ub_v1"
+    type: "other"
+    location: "C_102f_ub_v1/verify_102f.py (SHA-256 067f16311ec87699c6cf3afd848f3a6b3e981df7a1fc179ec5e7f95df16d6226)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Prior provisional record 0.367419733*; our bundled JSON certificate
+      certificate/cert_102f_D19_s21_20_polish.json is independently cross-checked
+      against Tiruviluamala's unmodified standalone verify_102f.py (not redistributed here).
+  - title: "New upper bounds for the density of translative packings of three-dimensional convex bodies with tetrahedral symmetry"
+    authors:
+      - "Maria Dostert"
+      - "Cristobal Guzman"
+      - "Fernando Mario de Oliveira Filho"
+      - "Frank Vallentin"
+    id: "arXiv:1510.02331"
+    type: "paper"
+    location: "Theorem 1.1 and Section 4 (Discrete Comput. Geom. 58, pp. 449-481)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Discrete Comput. Geom. 58 (2017), 449-481 (prior published upper bound 0.374568355).
+  - title: "New upper bounds on sphere packings I"
+    authors:
+      - "Henry Cohn"
+      - "Noam Elkies"
+    id: "arXiv:math/0110009"
+    type: "paper"
+    location: "Theorem 3.1 (Ann. of Math. 157, pp. 689-714)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Ann. of Math. 157 (2003), 689-714; linear programming bound framework for Euclidean packings."
+
+related_formalizations:
+  - id: "https://github.com/joangorting/ainders-tetrahedron-translative-palomar/commit/ddef4fb033bf03bdf1c40950f9eba33886c5857e"
+    relationship: "adapts"
+    note: >-
+      Directly extends Anders Houlberg's Palomar-registered D=15 Lean 4.36.0 formalization
+      (PALOMAR-2026-12-22-000166 v1, CC-BY-NC-SA-4.0) to degree D=19 (2D=38) with a newly
+      synthesized exact integer SDP witness and an exact 1-split Chart 2 simplex certificate.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google DeepMind Antigravity"
+      models:
+        - "Gemini (Google DeepMind Antigravity)"
+      tool_setup: >-
+        Human-directed SDP synthesis, exact integer certificate polishing, Lean 4.36.0
+        generalization from D=15 to D=19, and independent pre-submission adversarial
+        red-team auditing conducted under Felix Kamieth's direction and review.
+  notes: >-
+    Directed and maintained by Felix Kamieth, who oversaw problem selection, theorem
+    statements, provenance documentation, and release approval. All proof terms are
+    machine-checked by Lean 4.36.0 with zero sorry in Solution, zero
+    native_decide/ofReduceBool/unsafe/partial/extern, and only the three standard axioms
+    [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Proves Tet.upper_bound (deltaT <= 367384240 / 1000000000) and
+    Tet.tet_beats_prior_records (deltaT <= 367384240 / 1000000000 /\
+    deltaT < 367419733 / 1000000000 /\ deltaT < 367565074 / 1000000000 /\
+    deltaT < 368333384 / 1000000000 /\ deltaT < 374568355 / 1000000000) in
+    Lean 4.36.0 with Mathlib v4.36.0 for arbitrary translative packings of the
+    regular tetrahedron in R^3 without periodicity, countability, or measurability
+    assumptions on the translation set X. The only sorry stubs are the two challenge
+    declarations in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Tet.upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "Tet.tet_beats_prior_records"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    The shared definition block (E, T, Packing, upperDensity, deltaT) in
+    Tet/Defs.lean matches Challenge.lean verbatim (file headers, comments, and
+    theorem declarations differ). Packing X permits boundary contact and imposes
+    no countability, discreteness, periodicity, or measurability assumption on X;
+    upperDensity uses outer Lebesgue measure in origin-centered Euclidean balls
+    Metric.ball 0 R as R -> top, and deltaT is the supremum over all packings X.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Isolated read-only adversarial red-team audit (pre-submission)"
+  notes: >-
+    No independent external human peer review of the mathematics was completed
+    prior to submission. Pre-submission verification consists of full clean-build
+    Lean 4.36.0 verification (lake --wfail build, lake build Challenge, AxiomAudit.lean
+    #guard_msgs, lake env leanchecker --fresh -v Solution), cross-check of our bundled
+    JSON certificate against Nakul Tiruviluamala's unmodified standalone zero-float
+    Python verifier verify_102f.py from [Tir2026-102f] (15/15 planted-error negative
+    controls rejected; not bundled), and isolated adversarial red-team auditing.
+
+alignment:
+  namespace: "Tet"
+  statements:
+    - source: "Upper bound delta_T(T) <= 367384240 / 1000000000 for the 3D translative packing density of the regular tetrahedron"
+      lean: "Tet.upper_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Strict improvement over Tir (2026, 0.367419733), Houlberg (2026, 0.367565074), Puetz (2016, 0.368333384), and Dostert et al. (DCG 2017, 0.374568355)"
+      lean: "Tet.tet_beats_prior_records"
+      module: "Solution"
+      status: "proved"
