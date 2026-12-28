@@ -22,8 +22,9 @@ import Tet.CertExt2
 
 Assembles the full zero-`sorry`, zero-`native_decide`, zero-floating-point proof of
 an upper bound on the 3D translative packing density of the regular tetrahedron:
-- `Tet.upper_bound : deltaT ≤ 367384240 / 1000000000`
-- `Tet.tet_beats_prior_records` (strictly improving Tir 2026 `0.367419733`,
+- `Tet.upper_bound : deltaT ≤ 367354766 / 1000000000`
+- `Tet.tet_beats_prior_records` (strictly improving Ye 2026 `0.367376227845`,
+  Kamieth v1 2026 `0.367384240`, Coleman 2026 `0.367393107`, Tir 2026 `0.367419733`,
   Houlberg 2026 Palomar `0.367565074`, Alexander Pütz 2016 `0.368333384`,
   and Dostert et al. *DCG* 2017 `0.374568355`).
 -/
@@ -69,10 +70,10 @@ private lemma sort_nonneg_three (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc 
 
 /-- Global exterior nonpositivity of the witness function `evalHerm3D witnessTerms`. -/
 private theorem witness_exterior_nonpos (x : Fin 3 → ℝ)
-    (hext : 21 / 10 ≤ |Real.sqrt Real.pi * x 0| ∨
-            21 / 10 ≤ |Real.sqrt Real.pi * x 1| ∨
-            21 / 10 ≤ |Real.sqrt Real.pi * x 2| ∨
-            21 / 5 ≤ |Real.sqrt Real.pi * x 0| + |Real.sqrt Real.pi * x 1| + |Real.sqrt Real.pi * x 2|) :
+    (hext : 16 / 9 ≤ |Real.sqrt Real.pi * x 0| ∨
+            16 / 9 ≤ |Real.sqrt Real.pi * x 1| ∨
+            16 / 9 ≤ |Real.sqrt Real.pi * x 2| ∨
+            32 / 9 ≤ |Real.sqrt Real.pi * x 0| + |Real.sqrt Real.pi * x 1| + |Real.sqrt Real.pi * x 2|) :
     evalHerm3D witnessTerms x ≤ 0 := by
   rw [evalHerm3D_witness_eq, P_herm_scaled_eq_P_monom_scaled]
   have hPneg : P_monom_scaled (Real.sqrt Real.pi * x 0) (Real.sqrt Real.pi * x 1) (Real.sqrt Real.pi * x 2) < 0 := by
@@ -80,10 +81,10 @@ private theorem witness_exterior_nonpos (x : Fin 3 → ℝ)
     rcases sort_nonneg_three |Real.sqrt Real.pi * x 0| |Real.sqrt Real.pi * x 1| |Real.sqrt Real.pi * x 2|
       (abs_nonneg _) (abs_nonneg _) (abs_nonneg _) with ⟨y0, y1, y2, hy2, hy12, hy01, hPeq, hmax, hsum⟩
     rw [hPeq]
-    by_cases hcut : (21 : ℝ) / 10 ≤ y0
+    by_cases hcut : (16 : ℝ) / 9 ≤ y0
     · exact chart1_neg hy2 hy12 hy01 hcut
-    · have hbelow : y0 < (21 : ℝ) / 10 := lt_of_not_ge hcut
-      have hge_sum : (21 : ℝ) / 5 ≤ y0 + y1 + y2 := by
+    · have hbelow : y0 < (16 : ℝ) / 9 := lt_of_not_ge hcut
+      have hge_sum : (32 : ℝ) / 9 ≤ y0 + y1 + y2 := by
         rw [hsum]
         rcases hext with h0 | h1 | h2 | hs
         · exfalso; have : |Real.sqrt Real.pi * x 0| ≤ y0 := by rw [hmax]; exact le_max_left _ _
@@ -116,11 +117,11 @@ private lemma pi_mul_sqrt_pi_gt :
   have hrhs_nn : 0 ≤ Real.pi * Real.sqrt Real.pi := by positivity
   nlinarith
 
-/-- Main upper bound `δ_T(T) ≤ 0.367384240` (exact rational `367384240 / 1000000000`). -/
-theorem upper_bound_proof : deltaT ≤ (367384240 : ℝ≥0∞) / 1000000000 := by
-  have hf0 : evalHerm3D witnessTerms 0 = (1640734487415416835709430057 : ℝ) / 2475880078570760549798248448 :=
+/-- Main upper bound `δ_T(T) ≤ 367354766 / 1000000000`. -/
+theorem upper_bound_proof : deltaT ≤ (367354766 : ℝ≥0∞) / 1000000000 := by
+  have hf0 : evalHerm3D witnessTerms 0 = (10816553916347403913835243613 : ℝ) / 9903520314283042199192993792 :=
     evalHerm3D_witness_zero
-  have hg0 : evalHerm3DHat witnessTerms 0 = (2535301200456350461572910711893 : ℝ) / 2535301200456458802993406410752 :=
+  have hg0 : evalHerm3DHat witnessTerms 0 = (20282409603651619574741739318949 : ℝ) / 20282409603651670423947251286016 :=
     evalHerm3DHat_witness_zero
   have hmain := deltaT_le_of_witness witnessTerms
     evalHerm3DHat_witness_nonneg
@@ -128,48 +129,64 @@ theorem upper_bound_proof : deltaT ≤ (367384240 : ℝ≥0∞) / 1000000000 := 
     (by rw [hf0]; norm_num)
     witness_exterior_nonpos
   have hscalar :
-      (3087 / 1000 : ℝ) / (Real.pi * Real.sqrt Real.pi) *
+      (4096 / 2187 : ℝ) / (Real.pi * Real.sqrt Real.pi) *
         (evalHerm3D witnessTerms 0 / evalHerm3DHat witnessTerms 0) ≤
-      (367384240 : ℝ) / 1000000000 := by
+      (367354766 : ℝ) / 1000000000 := by
     rw [hf0, hg0]
     have hpi32 := pi_mul_sqrt_pi_gt
-    have hdiv_le : (3087 / 1000 : ℝ) / (Real.pi * Real.sqrt Real.pi) ≤
-        (3087 / 1000 : ℝ) / ((1392081999207926961 : ℝ) / 250000000000000000) := by
+    have hdiv_le : (4096 / 2187 : ℝ) / (Real.pi * Real.sqrt Real.pi) ≤
+        (4096 / 2187 : ℝ) / ((1392081999207926961 : ℝ) / 250000000000000000) := by
       exact div_le_div_of_nonneg_left (by norm_num) (by norm_num) (le_of_lt hpi32)
     have hrat_pos : (0 : ℝ) ≤
-        ((1640734487415416835709430057 : ℝ) / 2475880078570760549798248448) /
-        ((2535301200456350461572910711893 : ℝ) / 2535301200456458802993406410752) := by norm_num
+        ((10816553916347403913835243613 : ℝ) / 9903520314283042199192993792) /
+        ((20282409603651619574741739318949 : ℝ) / 20282409603651670423947251286016) := by norm_num
     have h1 := mul_le_mul_of_nonneg_right hdiv_le hrat_pos
-    have h2 : (3087 / 1000 : ℝ) / ((1392081999207926961 : ℝ) / 250000000000000000) *
-        (((1640734487415416835709430057 : ℝ) / 2475880078570760549798248448) /
-          ((2535301200456350461572910711893 : ℝ) / 2535301200456458802993406410752)) ≤
-        (367384240 : ℝ) / 1000000000 := by norm_num
+    have h2 : (4096 / 2187 : ℝ) / ((1392081999207926961 : ℝ) / 250000000000000000) *
+        (((10816553916347403913835243613 : ℝ) / 9903520314283042199192993792) /
+          ((20282409603651619574741739318949 : ℝ) / 20282409603651670423947251286016)) ≤
+        (367354766 : ℝ) / 1000000000 := by norm_num
     linarith
-  have hof : ENNReal.ofReal ((367384240 : ℝ) / 1000000000) = (367384240 : ℝ≥0∞) / 1000000000 := by
+  have hof : ENNReal.ofReal ((367354766 : ℝ) / 1000000000) = (367354766 : ℝ≥0∞) / 1000000000 := by
     rw [ENNReal.ofReal_div_of_pos (by norm_num)]
     simp
   calc deltaT
-      ≤ ENNReal.ofReal ((3087 / 1000 : ℝ) / (Real.pi * Real.sqrt Real.pi) *
+      ≤ ENNReal.ofReal ((4096 / 2187 : ℝ) / (Real.pi * Real.sqrt Real.pi) *
           (evalHerm3D witnessTerms 0 / evalHerm3DHat witnessTerms 0)) := hmain
-    _ ≤ ENNReal.ofReal ((367384240 : ℝ) / 1000000000) := ENNReal.ofReal_le_ofReal hscalar
-    _ = (367384240 : ℝ≥0∞) / 1000000000 := hof
+    _ ≤ ENNReal.ofReal ((367354766 : ℝ) / 1000000000) := ENNReal.ofReal_le_ofReal hscalar
+    _ = (367354766 : ℝ≥0∞) / 1000000000 := hof
 
-/-- Combined upper bound strictly improving Tir (2026), Houlberg (2026), Pütz (2016), and Dostert et al. (2017). -/
+/-- Combined upper bound strictly improving Ye (2026), Kamieth v1 (2026), Coleman (2026),
+    Tir (2026), Houlberg (2026), Pütz (2016), and Dostert et al. (2017). -/
 theorem tet_beats_prior_records_proof :
-    deltaT ≤ (367384240 : ℝ≥0∞) / 1000000000 ∧
+    deltaT ≤ (367354766 : ℝ≥0∞) / 1000000000 ∧
+    deltaT < (367376227845 : ℝ≥0∞) / 1000000000000 ∧
+    deltaT < (367384240 : ℝ≥0∞) / 1000000000 ∧
+    deltaT < (367393107 : ℝ≥0∞) / 1000000000 ∧
     deltaT < (367419733 : ℝ≥0∞) / 1000000000 ∧
     deltaT < (367565074 : ℝ≥0∞) / 1000000000 ∧
     deltaT < (368333384 : ℝ≥0∞) / 1000000000 ∧
     deltaT < (374568355 : ℝ≥0∞) / 1000000000 := by
   have hb := upper_bound_proof
-  have h0 : (367384240 : ℝ≥0∞) / 1000000000 < (367419733 : ℝ≥0∞) / 1000000000 := by
+  have hYe : (367354766 : ℝ≥0∞) / 1000000000 < (367376227845 : ℝ≥0∞) / 1000000000000 := by
+    have h1 : (367354766 : ℝ≥0∞) / 1000000000 = ENNReal.ofReal ((367354766 : ℝ) / 1000000000) := by
+      rw [ENNReal.ofReal_div_of_pos (by norm_num)]; simp
+    have h2 : (367376227845 : ℝ≥0∞) / 1000000000000 = ENNReal.ofReal ((367376227845 : ℝ) / 1000000000000) := by
+      rw [ENNReal.ofReal_div_of_pos (by norm_num)]; simp
+    rw [h1, h2]
+    exact (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)
+  have hK1 : (367354766 : ℝ≥0∞) / 1000000000 < (367384240 : ℝ≥0∞) / 1000000000 := by
     rw [ENNReal.div_lt_div_iff_left (by norm_num) (by norm_num)]; norm_num
-  have h1 : (367384240 : ℝ≥0∞) / 1000000000 < (367565074 : ℝ≥0∞) / 1000000000 := by
+  have hCol : (367354766 : ℝ≥0∞) / 1000000000 < (367393107 : ℝ≥0∞) / 1000000000 := by
     rw [ENNReal.div_lt_div_iff_left (by norm_num) (by norm_num)]; norm_num
-  have h2 : (367384240 : ℝ≥0∞) / 1000000000 < (368333384 : ℝ≥0∞) / 1000000000 := by
+  have h0 : (367354766 : ℝ≥0∞) / 1000000000 < (367419733 : ℝ≥0∞) / 1000000000 := by
     rw [ENNReal.div_lt_div_iff_left (by norm_num) (by norm_num)]; norm_num
-  have h3 : (367384240 : ℝ≥0∞) / 1000000000 < (374568355 : ℝ≥0∞) / 1000000000 := by
+  have h1 : (367354766 : ℝ≥0∞) / 1000000000 < (367565074 : ℝ≥0∞) / 1000000000 := by
     rw [ENNReal.div_lt_div_iff_left (by norm_num) (by norm_num)]; norm_num
-  exact ⟨hb, lt_of_le_of_lt hb h0, lt_of_le_of_lt hb h1, lt_of_le_of_lt hb h2, lt_of_le_of_lt hb h3⟩
+  have h2 : (367354766 : ℝ≥0∞) / 1000000000 < (368333384 : ℝ≥0∞) / 1000000000 := by
+    rw [ENNReal.div_lt_div_iff_left (by norm_num) (by norm_num)]; norm_num
+  have h3 : (367354766 : ℝ≥0∞) / 1000000000 < (374568355 : ℝ≥0∞) / 1000000000 := by
+    rw [ENNReal.div_lt_div_iff_left (by norm_num) (by norm_num)]; norm_num
+  exact ⟨hb, lt_of_le_of_lt hb hYe, lt_of_le_of_lt hb hK1, lt_of_le_of_lt hb hCol,
+    lt_of_le_of_lt hb h0, lt_of_le_of_lt hb h1, lt_of_le_of_lt hb h2, lt_of_le_of_lt hb h3⟩
 
 end Tet

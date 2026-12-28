@@ -30,10 +30,10 @@ public import Tet.CertExt2SplitR4
 /-!
 # Tet.CertExt2
 
-Chart 2 exact 1-split 3D-simplex negativity certificate (`0 ≤ y2 ≤ y1 ≤ y0 < 21/10`,
-`21/5 ≤ y0 + y1 + y2`, degree `2D = 38`):
-- Verifies all `10,660` degree-38 coefficients on each half of the `(λ1, λ2)` edge bisection
-  (`21,320` total) are strictly negative (`≤ -1`).
+Chart 2 exact 2-split 3D-simplex negativity certificate (`0 ≤ y2 ≤ y1 ≤ y0 < 16/9`,
+`32/9 ≤ y0 + y1 + y2`, degree `2D = 38`, `s = 8/9`):
+- Verifies all `10,660` degree-38 coefficients on each of the three `(λ1, λ2)` sub-simplices
+  (`31,980` total: `LL`, `LR`, and `R`) are strictly negative (`≤ -1`).
 - Zero rounding, zero `native_decide`, zero floating-point arithmetic, zero `sorry`.
 -/
 
@@ -461,7 +461,7 @@ private theorem c2_hG : ∀ m ∈ Finset.range 39, checkM4atoG (38 - m) (c2_M4a 
   | 38 => simpa [c2_G, c2_M4a] using c2_chkG_38
   | m + 39 => omega
 
-private theorem c2_hGL : ∀ k3 ∈ Finset.range 39, checkGsplitLSlice c2_G k3 = true := by
+private theorem c2_hGL2 : ∀ k3 ∈ Finset.range 39, checkGsplitL2Slice c2_G k3 = true := by
   intro k3 hk3
   have hk3' : k3 < 39 := Finset.mem_range.mp hk3
   match k3 with
@@ -552,11 +552,11 @@ private theorem c2_hGR : ∀ k3 ∈ Finset.range 39, checkGsplitRSlice c2_G k3 =
   | k3 + 39 => omega
 
 /-- Chart 2 exact negativity theorem:
-    `0 ≤ y2 ≤ y1 ≤ y0 < 21/10` and `21/5 ≤ y0 + y1 + y2` implies `P_monom_scaled y0 y1 y2 < 0`. -/
+    `0 ≤ y2 ≤ y1 ≤ y0 < 16/9` and `32/9 ≤ y0 + y1 + y2` implies `P_monom_scaled y0 y1 y2 < 0`. -/
 theorem chart2_neg {y0 y1 y2 : ℝ} (hy2 : 0 ≤ y2) (hy12 : y2 ≤ y1) (hy01 : y1 ≤ y0)
-    (hbelow : y0 < (21 : ℝ) / 10) (hsum : (21 : ℝ) / 5 ≤ y0 + y1 + y2) :
+    (hbelow : y0 < (16 : ℝ) / 9) (hsum : (32 : ℝ) / 9 ≤ y0 + y1 + y2) :
     P_monom_scaled y0 y1 y2 < 0 :=
-  chart2_neg_of_simplex_1split_cert c2_H rfl c2_hH c2_M1 c2_M2 c2_M3 c2_M4a c2_G rfl
-    c2_hM1 c2_hM2 c2_hM3 c2_hM4 c2_hG c2_hGL c2_hGR hy2 hy12 hy01 (le_of_lt hbelow) hsum
+  chart2_neg_of_simplex_2split_cert c2_H rfl c2_hH c2_M1 c2_M2 c2_M3 c2_M4a c2_G rfl
+    c2_hM1 c2_hM2 c2_hM3 c2_hM4 c2_hG c2_hGL2 c2_hGR hy2 hy12 hy01 (le_of_lt hbelow) hsum
 
 end Tet

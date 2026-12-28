@@ -13,8 +13,8 @@ import Mathlib.Topology.Instances.ENNReal.Lemmas
 
 Proves `deltaT_le_of_witness`: for any finite separable even-Hermite witness `terms` satisfying
 `f̂ ≥ 0`, `f̂(0) > 0`, `f(0) ≥ 0`, and `f(x) ≤ 0` outside the open cuboctahedron in `z = √π x`
-coordinates (`max |z_i| < 21/10 ∧ ∑ |z_i| < 21/5`), we have:
-  `deltaT ≤ ENNReal.ofReal ((3087 / 1000) / (π * √π) * (f(0) / f̂(0)))`.
+coordinates (`max |z_i| < 16/9 ∧ ∑ |z_i| < 32/9`), we have:
+  `deltaT ≤ ENNReal.ofReal ((4096 / 2187) / (π * √π) * (f(0) / f̂(0)))`.
 -/
 
 @[expose] public section
@@ -31,18 +31,18 @@ lemma packing_cube_finset_card_le
     (hhat_pos : 0 < evalHerm3DHat terms 0)
     (hf0_nn : 0 ≤ evalHerm3D terms 0)
     (hext : ∀ x : Fin 3 → ℝ,
-      (21 / 10 ≤ |Real.sqrt Real.pi * x 0| ∨
-       21 / 10 ≤ |Real.sqrt Real.pi * x 1| ∨
-       21 / 10 ≤ |Real.sqrt Real.pi * x 2| ∨
-       21 / 5 ≤ |Real.sqrt Real.pi * x 0| + |Real.sqrt Real.pi * x 1| + |Real.sqrt Real.pi * x 2|) →
+      (16 / 9 ≤ |Real.sqrt Real.pi * x 0| ∨
+       16 / 9 ≤ |Real.sqrt Real.pi * x 1| ∨
+       16 / 9 ≤ |Real.sqrt Real.pi * x 2| ∨
+       32 / 9 ≤ |Real.sqrt Real.pi * x 0| + |Real.sqrt Real.pi * x 1| + |Real.sqrt Real.pi * x 2|) →
       evalHerm3D terms x ≤ 0)
     {X : Set E} (hX : Packing X) (c : E) {s : ℝ} (hs : 0 < s)
     (F : Finset E) (hFX : (F : Set E) ⊆ X)
     (hFcube : ∀ x ∈ F, ∀ i : Fin 3, |x i - c i| ≤ s) :
     (F.card : ℝ) ≤
-      ((21 / 20 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi) *
+      ((8 / 9 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi) *
         (evalHerm3D terms 0 / evalHerm3DHat terms 0)) * (2 * s + 2) ^ 3 := by
-  let α : ℝ := 21 / (20 * Real.sqrt Real.pi)
+  let α : ℝ := 8 / (9 * Real.sqrt Real.pi)
   have hsqrt_pos : 0 < Real.sqrt Real.pi := Real.sqrt_pos.mpr Real.pi_pos
   have hα_pos : 0 < α := by dsimp [α]; positivity
   let L : ℝ := α * (2 * s + 2)
@@ -63,16 +63,16 @@ lemma packing_cube_finset_card_le
     rcases Finset.mem_image.mp ha with ⟨x, hxF, rfl⟩
     rcases Finset.mem_image.mp hb with ⟨y, hyF, rfl⟩
     apply hext
-    have hmul_sqrt : Real.sqrt Real.pi * α = 21 / 20 := by
+    have hmul_sqrt : Real.sqrt Real.pi * α = 8 / 9 := by
       dsimp [α]; field_simp [ne_of_gt hsqrt_pos]
     have hcoord : ∀ i : Fin 3,
         Real.sqrt Real.pi * ((φ x i - φ y i) + L * intVec n i) =
-        (21 / 20 : ℝ) * ((x i - y i) + (2 * s + 2) * intVec n i) := by
+        (8 / 9 : ℝ) * ((x i - y i) + (2 * s + 2) * intVec n i) := by
       intro i
       dsimp [φ, L]
       calc Real.sqrt Real.pi * ((α * (x i - c i) - α * (y i - c i)) + α * (2 * s + 2) * intVec n i)
           = (Real.sqrt Real.pi * α) * ((x i - y i) + (2 * s + 2) * intVec n i) := by ring
-        _ = (21 / 20 : ℝ) * ((x i - y i) + (2 * s + 2) * intVec n i) := by rw [hmul_sqrt]
+        _ = (8 / 9 : ℝ) * ((x i - y i) + (2 * s + 2) * intVec n i) := by rw [hmul_sqrt]
     by_cases hn0 : n = (0, 0, 0)
     · subst hn0
       have hxy : x ≠ y := by
@@ -83,13 +83,13 @@ lemma packing_cube_finset_card_le
       have hdisj : Disjoint ((x + ·) '' interior T) ((y + ·) '' interior T) :=
         hX (hFX hxF) (hFX hyF) hxy
       have hsep := tet_diff_exterior hdisj
-      have h2120 : |(21 / 20 : ℝ)| = 21 / 20 := abs_of_pos (by norm_num)
-      have hc0 : |Real.sqrt Real.pi * ((φ x 0 - φ y 0) + L * intVec (0, 0, 0) 0)| = (21 / 20 : ℝ) * |x 0 - y 0| := by
-        rw [hcoord 0, intVec_0, Int.cast_zero, mul_zero, add_zero, abs_mul, h2120]
-      have hc1 : |Real.sqrt Real.pi * ((φ x 1 - φ y 1) + L * intVec (0, 0, 0) 1)| = (21 / 20 : ℝ) * |x 1 - y 1| := by
-        rw [hcoord 1, intVec_1, Int.cast_zero, mul_zero, add_zero, abs_mul, h2120]
-      have hc2 : |Real.sqrt Real.pi * ((φ x 2 - φ y 2) + L * intVec (0, 0, 0) 2)| = (21 / 20 : ℝ) * |x 2 - y 2| := by
-        rw [hcoord 2, intVec_2, Int.cast_zero, mul_zero, add_zero, abs_mul, h2120]
+      have h89 : |(8 / 9 : ℝ)| = 8 / 9 := abs_of_pos (by norm_num)
+      have hc0 : |Real.sqrt Real.pi * ((φ x 0 - φ y 0) + L * intVec (0, 0, 0) 0)| = (8 / 9 : ℝ) * |x 0 - y 0| := by
+        rw [hcoord 0, intVec_0, Int.cast_zero, mul_zero, add_zero, abs_mul, h89]
+      have hc1 : |Real.sqrt Real.pi * ((φ x 1 - φ y 1) + L * intVec (0, 0, 0) 1)| = (8 / 9 : ℝ) * |x 1 - y 1| := by
+        rw [hcoord 1, intVec_1, Int.cast_zero, mul_zero, add_zero, abs_mul, h89]
+      have hc2 : |Real.sqrt Real.pi * ((φ x 2 - φ y 2) + L * intVec (0, 0, 0) 2)| = (8 / 9 : ℝ) * |x 2 - y 2| := by
+        rw [hcoord 2, intVec_2, Int.cast_zero, mul_zero, add_zero, abs_mul, h89]
       rw [hc0, hc1, hc2]
       rcases hsep with h | h | h | h
       · exact Or.inl (by linarith)
@@ -131,8 +131,8 @@ lemma packing_cube_finset_card_le
           rw [abs_mul, abs_of_pos (by linarith)]
           nlinarith
         linarith
-      have hscaled : 21 / 10 ≤ |Real.sqrt Real.pi * ((φ x i - φ y i) + L * intVec n i)| := by
-        rw [hcoord i, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 21 / 20)]
+      have hscaled : 16 / 9 ≤ |Real.sqrt Real.pi * ((φ x i - φ y i) + L * intVec n i)| := by
+        rw [hcoord i, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 8 / 9)]
         linarith
       fin_cases i
       · exact Or.inl hscaled
@@ -140,22 +140,22 @@ lemma packing_cube_finset_card_le
       · exact Or.inr (Or.inr (Or.inl hscaled))
   have hce := cohn_elkies_cube terms hL_pos A hnonpos hhat_nn hf0_nn
   rw [hcard] at hce
-  have hL3 : L ^ 3 = ((21 / 20 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi)) * (2 * s + 2) ^ 3 := by
+  have hL3 : L ^ 3 = ((8 / 9 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi)) * (2 * s + 2) ^ 3 := by
     have hsq : Real.sqrt Real.pi ^ 2 = Real.pi := Real.sq_sqrt Real.pi_pos.le
     dsimp [L, α]
     have hpow3 : Real.sqrt Real.pi ^ 3 = Real.pi * Real.sqrt Real.pi := by
       calc Real.sqrt Real.pi ^ 3 = Real.sqrt Real.pi ^ 2 * Real.sqrt Real.pi := by ring
         _ = Real.pi * Real.sqrt Real.pi := by rw [hsq]
     have hne : Real.sqrt Real.pi ≠ 0 := ne_of_gt hsqrt_pos
-    calc (21 / (20 * Real.sqrt Real.pi) * (2 * s + 2)) ^ 3
-        = (21 / 20 : ℝ) ^ 3 / Real.sqrt Real.pi ^ 3 * (2 * s + 2) ^ 3 := by field_simp [hne]
-      _ = (21 / 20 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi) * (2 * s + 2) ^ 3 := by rw [hpow3]
+    calc (8 / (9 * Real.sqrt Real.pi) * (2 * s + 2)) ^ 3
+        = (8 / 9 : ℝ) ^ 3 / Real.sqrt Real.pi ^ 3 * (2 * s + 2) ^ 3 := by field_simp [hne]
+      _ = (8 / 9 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi) * (2 * s + 2) ^ 3 := by rw [hpow3]
   rw [hL3] at hce
   have hdiv := (le_div_iff₀ hhat_pos).mpr hce
   calc (F.card : ℝ)
-      ≤ ((21 / 20 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi) * (2 * s + 2) ^ 3 * evalHerm3D terms 0) /
+      ≤ ((8 / 9 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi) * (2 * s + 2) ^ 3 * evalHerm3D terms 0) /
           evalHerm3DHat terms 0 := hdiv
-    _ = ((21 / 20 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi) *
+    _ = ((8 / 9 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi) *
           (evalHerm3D terms 0 / evalHerm3DHat terms 0)) * (2 * s + 2) ^ 3 := by ring
 
 /-- Every packing `X` is locally finite (intersections with bounded cubes are finite). -/
@@ -165,15 +165,15 @@ lemma packing_cube_finite
     (hhat_pos : 0 < evalHerm3DHat terms 0)
     (hf0_nn : 0 ≤ evalHerm3D terms 0)
     (hext : ∀ x : Fin 3 → ℝ,
-      (21 / 10 ≤ |Real.sqrt Real.pi * x 0| ∨
-       21 / 10 ≤ |Real.sqrt Real.pi * x 1| ∨
-       21 / 10 ≤ |Real.sqrt Real.pi * x 2| ∨
-       21 / 5 ≤ |Real.sqrt Real.pi * x 0| + |Real.sqrt Real.pi * x 1| + |Real.sqrt Real.pi * x 2|) →
+      (16 / 9 ≤ |Real.sqrt Real.pi * x 0| ∨
+       16 / 9 ≤ |Real.sqrt Real.pi * x 1| ∨
+       16 / 9 ≤ |Real.sqrt Real.pi * x 2| ∨
+       32 / 9 ≤ |Real.sqrt Real.pi * x 0| + |Real.sqrt Real.pi * x 1| + |Real.sqrt Real.pi * x 2|) →
       evalHerm3D terms x ≤ 0)
     {X : Set E} (hX : Packing X) (c : E) {s : ℝ} (hs : 0 < s) :
     ({x ∈ X | ∀ i : Fin 3, |x i - c i| ≤ s}).Finite := by
   by_contra hinf
-  let B : ℝ := ((21 / 20 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi) *
+  let B : ℝ := ((8 / 9 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi) *
     (evalHerm3D terms 0 / evalHerm3DHat terms 0)) * (2 * s + 2) ^ 3
   let N : ℕ := Nat.floor (max B 0) + 1
   rcases Set.Infinite.exists_subset_card_eq hinf N with ⟨F, hFsub, hFcard⟩
@@ -248,24 +248,24 @@ lemma pairwiseDisjoint_gridCell {s : ℝ} (hs : 0 < s) :
 
 /-- MAIN ANALYTIC-GEOMETRIC REDUCTION THEOREM:
     Any valid 3D even-Hermite Cohn–Elkies witness yields the global translative packing density
-    upper bound `deltaT ≤ ENNReal.ofReal ((3087 / 1000) / (π * √π) * (f(0) / f̂(0)))`. -/
+    upper bound `deltaT ≤ ENNReal.ofReal ((4096 / 2187) / (π * √π) * (f(0) / f̂(0)))`. -/
 theorem deltaT_le_of_witness
     (terms : List (ℝ × ℕ × ℕ × ℕ))
     (hhat_nn : ∀ u : Fin 3 → ℝ, 0 ≤ evalHerm3DHat terms u)
     (hhat_pos : 0 < evalHerm3DHat terms 0)
     (hf0_nn : 0 ≤ evalHerm3D terms 0)
     (hext : ∀ x : Fin 3 → ℝ,
-      (21 / 10 ≤ |Real.sqrt Real.pi * x 0| ∨
-       21 / 10 ≤ |Real.sqrt Real.pi * x 1| ∨
-       21 / 10 ≤ |Real.sqrt Real.pi * x 2| ∨
-       21 / 5 ≤ |Real.sqrt Real.pi * x 0| + |Real.sqrt Real.pi * x 1| + |Real.sqrt Real.pi * x 2|) →
+      (16 / 9 ≤ |Real.sqrt Real.pi * x 0| ∨
+       16 / 9 ≤ |Real.sqrt Real.pi * x 1| ∨
+       16 / 9 ≤ |Real.sqrt Real.pi * x 2| ∨
+       32 / 9 ≤ |Real.sqrt Real.pi * x 0| + |Real.sqrt Real.pi * x 1| + |Real.sqrt Real.pi * x 2|) →
       evalHerm3D terms x ≤ 0) :
     deltaT ≤ ENNReal.ofReal
-      ((3087 / 1000 : ℝ) / (Real.pi * Real.sqrt Real.pi) *
+      ((4096 / 2187 : ℝ) / (Real.pi * Real.sqrt Real.pi) *
         (evalHerm3D terms 0 / evalHerm3DHat terms 0)) := by
-  let b : ℝ := (21 / 20 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi) *
+  let b : ℝ := (8 / 9 : ℝ) ^ 3 / (Real.pi * Real.sqrt Real.pi) *
     (evalHerm3D terms 0 / evalHerm3DHat terms 0)
-  let C : ℝ := (3087 / 1000 : ℝ) / (Real.pi * Real.sqrt Real.pi) *
+  let C : ℝ := (4096 / 2187 : ℝ) / (Real.pi * Real.sqrt Real.pi) *
     (evalHerm3D terms 0 / evalHerm3DHat terms 0)
   have hC_eq : C = (8 / 3 : ℝ) * b := by dsimp [C, b]; ring
   have hC_nn : 0 ≤ C := by

@@ -42,7 +42,7 @@ namespace Tet
 set_option maxRecDepth 4096
 set_option maxHeartbeats 2000000
 
-def W_KRON : Nat := 713623846352979940529142984724747568191373312
+def W_KRON : Nat := 1427247692705959881058285969449495136382746624
 def W_KRON_P : Nat := 1393796574908163946345982392040522594123776
 
 private theorem hW_gram_bound : GRAM_L1_BOUND + Q_L1_BOUND < W_KRON * W_KRON := by decide
@@ -298,16 +298,16 @@ theorem P_herm_scaled_eq_P_monom_scaled :
     (P_monom_scaled_evenL1 b c hb9 hc9)
     hW_pm_bound hpt (a : ℝ)
 
-private theorem chk_f0 : snatEq (evalPMInt 0 0 0) (SNat.p 29556844904551972079999887044203158949593088) = true := rfl
-private theorem chk_g0 : snatEq (evalQHInt 0 0 0) (SNat.p 44601490397059340320645759906236470277439488) = true := rfl
+private theorem chk_f0 : snatEq (evalPMInt 0 0 0) (SNat.p 194853712748380189714231164141684939074568192) = true := rfl
+private theorem chk_g0 : snatEq (evalQHInt 0 0 0) (SNat.p 178405961588244537857943957547096613052219392) = true := rfl
 
 theorem evalHerm3D_witness_zero :
-    evalHerm3D witnessTerms 0 = (1640734487415416835709430057 : ℝ) / 2475880078570760549798248448 := by
+    evalHerm3D witnessTerms 0 = (10816553916347403913835243613 : ℝ) / 9903520314283042199192993792 := by
   rw [evalHerm3D_witness_eq, P_herm_scaled_eq_P_monom_scaled]
   have hz : ∀ i : Fin 3, (0 : Fin 3 → ℝ) i = 0 := fun _ => rfl
   simp only [hz, mul_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero,
     Real.exp_zero, mul_one]
-  have hf0 : P_monom_scaled (0 : ℝ) (0 : ℝ) (0 : ℝ) = (29556844904551972079999887044203158949593088 : ℝ) := by
+  have hf0 : P_monom_scaled (0 : ℝ) (0 : ℝ) (0 : ℝ) = (194853712748380189714231164141684939074568192 : ℝ) := by
     have h := snatEq_sound chk_f0
     rw [evalPMInt_toReal] at h
     simpa [SNat.toReal] using h
@@ -316,12 +316,12 @@ theorem evalHerm3D_witness_zero :
   norm_num
 
 theorem evalHerm3DHat_witness_zero :
-    evalHerm3DHat witnessTerms 0 = (2535301200456350461572910711893 : ℝ) / 2535301200456458802993406410752 := by
+    evalHerm3DHat witnessTerms 0 = (20282409603651619574741739318949 : ℝ) / 20282409603651670423947251286016 := by
   rw [evalHerm3DHat_witness_eq]
   have hz : ∀ i : Fin 3, (0 : Fin 3 → ℝ) i = 0 := fun _ => rfl
   simp only [hz, mul_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero,
     Real.exp_zero, mul_one]
-  have hg0 : Q_herm_scaled (0 : ℝ) (0 : ℝ) (0 : ℝ) = (44601490397059340320645759906236470277439488 : ℝ) := by
+  have hg0 : Q_herm_scaled (0 : ℝ) (0 : ℝ) (0 : ℝ) = (178405961588244537857943957547096613052219392 : ℝ) := by
     have h := snatEq_sound chk_g0
     rw [evalQHInt_toReal] at h
     simpa [SNat.toReal] using h

@@ -1893,7 +1893,7 @@ theorem evalGramScaledInt_toReal (x0 x1 x2 : Nat) :
       evalQuadBlockInt_toReal 1 1 0 70 x0 x1 x2 W_T1g R_T1g B_T1g_2 meta_T1g pd_T1g_2]
 
 /-- Exact computed `L¹` bound for `evalGramScaled (·) b c` for all `b, c ≤ 9`. -/
-def GRAM_L1_BOUND : Nat := 141162705770144821764439449900450186323486958729060314375747971070440742697597682594086912
+def GRAM_L1_BOUND : Nat := 1051420892261859994670948970733557726840406876450611603975472736106328872752017424234053632
 
 noncomputable def gramL1Expr : Nat :=
   524288 * (

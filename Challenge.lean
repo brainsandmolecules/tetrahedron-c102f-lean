@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.Order.LiminfLimsup
 
 /-!
-# Challenge: Upper Bound `δ_T(T) ≤ 367384240 / 1000000000` on the 3D Translative Packing Density of the Regular Tetrahedron
+# Challenge: Upper Bound `δ_T(T) ≤ 367354766 / 1000000000` on the 3D Translative Packing Density of the Regular Tetrahedron
 
 Defines the regular tetrahedron `T ⊂ ℝ³` as the convex hull of the four equidistant vertices
 `(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)` in `EuclideanSpace ℝ (Fin 3)`, arbitrary
@@ -18,11 +18,12 @@ translative packings `Packing X` (permitting boundary contact and making no coun
 measurability assumption on `X`), upper Lebesgue packing density `upperDensity X` over Euclidean
 balls `Metric.ball 0 R`, and the supremum translative packing density `deltaT`.
 
-States the upper bound `deltaT ≤ 367384240 / 1000000000` (`0.367384240`), strictly improving
+States the upper bound `deltaT ≤ 367354766 / 1000000000`, strictly improving
+Ye (2026, `0.367376227845`), Kamieth v1 (2026, `0.367384240`), Coleman (2026, `0.367393107`),
 Tir (2026, `0.367419733`), Anders Houlberg (2026 Palomar, `0.367565074`), Alexander Pütz
 (University of Cologne, 2016, `0.368333384`), and Dostert, Guzmán, de Oliveira Filho, and
-Vallentin (*Discrete Comput. Geom.* 58, 2017, `0.374568355`), closing `99.48%` of Dostert et al.'s
-gap to the conjectured optimal density `18/49 ≈ 0.367346939`.
+Vallentin (*Discrete Comput. Geom.* 58, 2017, `0.374568355`), toward the conjectured optimal
+density `18/49 ≈ 0.367346939`.
 -/
 
 @[expose] public section
@@ -58,13 +59,17 @@ moving-center balls). -/
 noncomputable def deltaT : ℝ≥0∞ :=
   ⨆ X : Set E, ⨆ _ : Packing X, upperDensity X
 
-/-- Main upper bound `δ_T(T) ≤ 0.367384240`. -/
-theorem upper_bound : deltaT ≤ (367384240 : ℝ≥0∞) / 1000000000 := by
+/-- Main upper bound `δ_T(T) ≤ 367354766 / 1000000000`. -/
+theorem upper_bound : deltaT ≤ (367354766 : ℝ≥0∞) / 1000000000 := by
   sorry
 
-/-- Combined upper bound strictly improving Tir (2026), Houlberg (2026), Pütz (2016), and Dostert et al. (2017). -/
+/-- Combined upper bound strictly improving Ye (2026), Kamieth v1 (2026), Coleman (2026),
+    Tir (2026), Houlberg (2026), Pütz (2016), and Dostert et al. (2017). -/
 theorem tet_beats_prior_records :
-    deltaT ≤ (367384240 : ℝ≥0∞) / 1000000000 ∧
+    deltaT ≤ (367354766 : ℝ≥0∞) / 1000000000 ∧
+    deltaT < (367376227845 : ℝ≥0∞) / 1000000000000 ∧
+    deltaT < (367384240 : ℝ≥0∞) / 1000000000 ∧
+    deltaT < (367393107 : ℝ≥0∞) / 1000000000 ∧
     deltaT < (367419733 : ℝ≥0∞) / 1000000000 ∧
     deltaT < (367565074 : ℝ≥0∞) / 1000000000 ∧
     deltaT < (368333384 : ℝ≥0∞) / 1000000000 ∧

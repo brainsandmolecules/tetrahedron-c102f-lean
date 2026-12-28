@@ -1,6 +1,6 @@
 name = "tet_translative_packing"
-version = "0.1.0"
-description = "Lean 4 formalization proving delta_T(T) <= 367384240 / 1000000000 for the 3D translative packing density of the regular tetrahedron"
+version = "0.2.0"
+description = "Lean 4 formalization proving delta_T(T) <= 367354766 / 1000000000 for the 3D translative packing density of the regular tetrahedron"
 license = "CC-BY-NC-SA-4.0"
 keywords = ["math", "packing", "tetrahedron", "cohn-elkies", "geometry"]
 defaultTargets = ["Tet", "Solution"]

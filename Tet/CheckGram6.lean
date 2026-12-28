@@ -23,7 +23,7 @@ namespace Tet
 
 set_option maxRecDepth 4096
 
-def W_KRON_6 : Nat := 713623846352979940529142984724747568191373312
+def W_KRON_6 : Nat := 1427247692705959881058285969449495136382746624
 
 set_option maxHeartbeats 2000000 in
 theorem chk_gram_8_2 : snatEq (evalGramScaledInt W_KRON_6 8 2) (evalQHInt W_KRON_6 8 2) = true := rfl

@@ -14,25 +14,25 @@ namespace Tet
 
 set_option maxRecDepth 4096
 
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 4000000 in
 theorem c2_chkGR_0 : checkGsplitRSlice c2_G 0 = true := rfl
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 4000000 in
 theorem c2_chkGR_4 : checkGsplitRSlice c2_G 4 = true := rfl
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 4000000 in
 theorem c2_chkGR_8 : checkGsplitRSlice c2_G 8 = true := rfl
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 4000000 in
 theorem c2_chkGR_12 : checkGsplitRSlice c2_G 12 = true := rfl
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 4000000 in
 theorem c2_chkGR_16 : checkGsplitRSlice c2_G 16 = true := rfl
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 4000000 in
 theorem c2_chkGR_20 : checkGsplitRSlice c2_G 20 = true := rfl
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 4000000 in
 theorem c2_chkGR_24 : checkGsplitRSlice c2_G 24 = true := rfl
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 4000000 in
 theorem c2_chkGR_28 : checkGsplitRSlice c2_G 28 = true := rfl
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 4000000 in
 theorem c2_chkGR_32 : checkGsplitRSlice c2_G 32 = true := rfl
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 4000000 in
 theorem c2_chkGR_36 : checkGsplitRSlice c2_G 36 = true := rfl
 
 end Tet

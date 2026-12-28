@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Anders Houlberg. All rights reserved.
-Adapted for degree 2D = 38 (D = 19) with exact 1-split on (λ1, λ2) by Felix Kamieth (2026).
+Adapted for degree 2D = 38 (D = 19), scale s = 8/9, with exact 2-split on (λ1, λ2) by Felix Kamieth (2026).
 Released under CC-BY-NC-SA-4.0 license as described in the file LICENSE.
 -/
 module
@@ -21,16 +21,16 @@ import Mathlib.Tactic.Ring
 /-!
 # Tet.Chart2Core
 
-Exact 1-split 3D-simplex negativity framework for Chart 2 at degree `2D = 38`
-(`0 ≤ y2 ≤ y1 ≤ y0 ≤ 21/10`, `21/5 ≤ y0 + y1 + y2`):
+Exact 2-split 3D-simplex negativity framework for Chart 2 at degree `2D = 38` and scale `s = 8/9`
+(`0 ≤ y2 ≤ y1 ≤ y0 ≤ 16/9`, `32/9 ≤ y0 + y1 + y2`):
 - Represents the Chart-2 polytope as the exact 3D simplex with vertices
-  `V0 = (21/10, 21/10, 21/10)`, `V1 = (7/5, 7/5, 7/5)`, `V2 = (21/10, 21/10, 0)`, `V3 = (21/10, 21/20, 21/20)`
+  `V0 = (16/9, 16/9, 16/9)`, `V1 = (32/27, 32/27, 32/27)`, `V2 = (16/9, 16/9, 0)`, `V3 = (16/9, 8/9, 8/9)`
   (corresponding in order to barycentric coordinates `λ0, λ1, λ2, λ3`).
 - Five pure 1D-binomial exact re-indexing stages (`H → M1 → M2 → M3 → M4a → G`) compute the
-  `10,660` exact degree-38 monomial coefficients of `20^38 * P_monom_scaled(y(λ))` in `(λ0, λ1, λ2, λ3)`.
-- A single exact 1D-binomial bisection of the `(λ1, λ2)` edge (`λ2 ≤ λ1` vs `λ1 ≤ λ2`) proves
-  that EVERY ONE of the `10,660` coefficients on each half-simplex (`21,320` total) is strictly
-  negative (`≤ -1`).
+  `10,660` exact degree-38 monomial coefficients of `27^38 * P_monom_scaled(y(λ))` in `(λ0, λ1, λ2, λ3)`.
+- Exact 2-split 1D-binomial subdivision on the `(λ1, λ2)` edge (`2*λ2 ≤ λ1`, `λ2 ≤ λ1 ≤ 2*λ2`, and `λ1 ≤ λ2`)
+  proves that EVERY ONE of the `10,660` coefficients on each of the three sub-simplices (`31,980` total)
+  is strictly negative (`≤ -1`).
 
 Zero `native_decide`, zero floating-point arithmetic, zero `sorry`.
 -/
@@ -47,8 +47,8 @@ def pow2Tbl39 : List Nat := [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 
 def pow3Tbl39 : List Nat := [1, 3, 9, 27, 81, 243, 729, 2187, 6561, 19683, 59049, 177147, 531441, 1594323, 4782969, 14348907, 43046721, 129140163, 387420489, 1162261467, 3486784401, 10460353203, 31381059609, 94143178827, 282429536481, 847288609443, 2541865828329, 7625597484987, 22876792454961, 68630377364883, 205891132094649, 617673396283947, 1853020188851841, 5559060566555523, 16677181699666569, 50031545098999707, 150094635296999121, 450283905890997363, 1350851717672992089]
 def pow4Tbl39 : List Nat := [1, 4, 16, 64, 256, 1024, 4096, 16384, 65536, 262144, 1048576, 4194304, 16777216, 67108864, 268435456, 1073741824, 4294967296, 17179869184, 68719476736, 274877906944, 1099511627776, 4398046511104, 17592186044416, 70368744177664, 281474976710656, 1125899906842624, 4503599627370496, 18014398509481984, 72057594037927936, 288230376151711744, 1152921504606846976, 4611686018427387904, 18446744073709551616, 73786976294838206464, 295147905179352825856, 1180591620717411303424, 4722366482869645213696, 18889465931478580854784, 75557863725914323419136]
 def pow6Tbl39 : List Nat := [1, 6, 36, 216, 1296, 7776, 46656, 279936, 1679616, 10077696, 60466176, 362797056, 2176782336, 13060694016, 78364164096, 470184984576, 2821109907456, 16926659444736, 101559956668416, 609359740010496, 3656158440062976, 21936950640377856, 131621703842267136, 789730223053602816, 4738381338321616896, 28430288029929701376, 170581728179578208256, 1023490369077469249536, 6140942214464815497216, 36845653286788892983296, 221073919720733357899776, 1326443518324400147398656, 7958661109946400884391936, 47751966659678405306351616, 286511799958070431838109696, 1719070799748422591028658176, 10314424798490535546171949056, 61886548790943213277031694336, 371319292745659279662190166016]
-def pow7Tbl39 : List Nat := [1, 7, 49, 343, 2401, 16807, 117649, 823543, 5764801, 40353607, 282475249, 1977326743, 13841287201, 96889010407, 678223072849, 4747561509943, 33232930569601, 232630513987207, 1628413597910449, 11398895185373143, 79792266297612001, 558545864083284007, 3909821048582988049, 27368747340080916343, 191581231380566414401, 1341068619663964900807, 9387480337647754305649, 65712362363534280139543, 459986536544739960976801, 3219905755813179726837607, 22539340290692258087863249, 157775382034845806615042743, 1104427674243920646305299201, 7730993719707444524137094407, 54116956037952111668959660849, 378818692265664781682717625943, 2651730845859653471779023381601, 18562115921017574302453163671207, 129934811447123020117172145698449]
-def pow20Tbl39 : List Nat := [1, 20, 400, 8000, 160000, 3200000, 64000000, 1280000000, 25600000000, 512000000000, 10240000000000, 204800000000000, 4096000000000000, 81920000000000000, 1638400000000000000, 32768000000000000000, 655360000000000000000, 13107200000000000000000, 262144000000000000000000, 5242880000000000000000000, 104857600000000000000000000, 2097152000000000000000000000, 41943040000000000000000000000, 838860800000000000000000000000, 16777216000000000000000000000000, 335544320000000000000000000000000, 6710886400000000000000000000000000, 134217728000000000000000000000000000, 2684354560000000000000000000000000000, 53687091200000000000000000000000000000, 1073741824000000000000000000000000000000, 21474836480000000000000000000000000000000, 429496729600000000000000000000000000000000, 8589934592000000000000000000000000000000000, 171798691840000000000000000000000000000000000, 3435973836800000000000000000000000000000000000, 68719476736000000000000000000000000000000000000, 1374389534720000000000000000000000000000000000000, 27487790694400000000000000000000000000000000000000]
+def pow8Tbl39 : List Nat := [1, 8, 64, 512, 4096, 32768, 262144, 2097152, 16777216, 134217728, 1073741824, 8589934592, 68719476736, 549755813888, 4398046511104, 35184372088832, 281474976710656, 2251799813685248, 18014398509481984, 144115188075855872, 1152921504606846976, 9223372036854775808, 73786976294838206464, 590295810358705651712, 4722366482869645213696, 37778931862957161709568, 302231454903657293676544, 2417851639229258349412352, 19342813113834066795298816, 154742504910672534362390528, 1237940039285380274899124224, 9903520314283042199192993792, 79228162514264337593543950336, 633825300114114700748351602688, 5070602400912917605986812821504, 40564819207303340847894502572032, 324518553658426726783156020576256, 2596148429267413814265248164610048, 20769187434139310514121985316880384]
+def pow27Tbl39 : List Nat := [1, 27, 729, 19683, 531441, 14348907, 387420489, 10460353203, 282429536481, 7625597484987, 205891132094649, 5559060566555523, 150094635296999121, 4052555153018976267, 109418989131512359209, 2954312706550833698643, 79766443076872509863361, 2153693963075557766310747, 58149737003040059690390169, 1570042899082081611640534563, 42391158275216203514294433201, 1144561273430837494885949696427, 30903154382632612361920641803529, 834385168331080533771857328695283, 22528399544939174411840147874772641, 608266787713357709119683992618861307, 16423203268260658146231467800709255289, 443426488243037769948249630619149892803, 11972515182562019788602740026717047105681, 323257909929174534292273980721360271853387, 8727963568087712425891397479476727340041449, 235655016338368235499067731945871638181119123, 6362685441135942358474828762538534230890216321, 171792506910670443678820376588540424234035840667, 4638397686588101979328150167890591454318967698009, 125236737537878753441860054533045969266612127846243, 3381391913522726342930221472392241170198527451848561, 91297581665113611259115979754590511595360241199911147, 2465034704958067503996131453373943813074726512397600969]
 
 private lemma powTbl_eq (b : Nat) (tbl : List Nat) (h : tbl = (List.range 39).map (fun k => b ^ k))
     (k : Nat) (hk : k ≤ 38) : tbl.getD k 0 = b ^ k := by
@@ -59,15 +59,15 @@ private theorem pow2Tbl39_list : pow2Tbl39 = (List.range 39).map (fun k => 2 ^ k
 private theorem pow3Tbl39_list : pow3Tbl39 = (List.range 39).map (fun k => 3 ^ k) := rfl
 private theorem pow4Tbl39_list : pow4Tbl39 = (List.range 39).map (fun k => 4 ^ k) := rfl
 private theorem pow6Tbl39_list : pow6Tbl39 = (List.range 39).map (fun k => 6 ^ k) := rfl
-private theorem pow7Tbl39_list : pow7Tbl39 = (List.range 39).map (fun k => 7 ^ k) := rfl
-private theorem pow20Tbl39_list : pow20Tbl39 = (List.range 39).map (fun k => 20 ^ k) := rfl
+private theorem pow8Tbl39_list : pow8Tbl39 = (List.range 39).map (fun k => 8 ^ k) := rfl
+private theorem pow27Tbl39_list : pow27Tbl39 = (List.range 39).map (fun k => 27 ^ k) := rfl
 
 lemma pow2Tbl39_getD (k : Nat) (hk : k ≤ 38) : pow2Tbl39.getD k 0 = 2 ^ k := powTbl_eq 2 _ pow2Tbl39_list k hk
 lemma pow3Tbl39_getD (k : Nat) (hk : k ≤ 38) : pow3Tbl39.getD k 0 = 3 ^ k := powTbl_eq 3 _ pow3Tbl39_list k hk
 lemma pow4Tbl39_getD (k : Nat) (hk : k ≤ 38) : pow4Tbl39.getD k 0 = 4 ^ k := powTbl_eq 4 _ pow4Tbl39_list k hk
 lemma pow6Tbl39_getD (k : Nat) (hk : k ≤ 38) : pow6Tbl39.getD k 0 = 6 ^ k := powTbl_eq 6 _ pow6Tbl39_list k hk
-lemma pow7Tbl39_getD (k : Nat) (hk : k ≤ 38) : pow7Tbl39.getD k 0 = 7 ^ k := powTbl_eq 7 _ pow7Tbl39_list k hk
-lemma pow20Tbl39_getD (k : Nat) (hk : k ≤ 38) : pow20Tbl39.getD k 0 = 20 ^ k := powTbl_eq 20 _ pow20Tbl39_list k hk
+lemma pow8Tbl39_getD (k : Nat) (hk : k ≤ 38) : pow8Tbl39.getD k 0 = 8 ^ k := powTbl_eq 8 _ pow8Tbl39_list k hk
+lemma pow27Tbl39_getD (k : Nat) (hk : k ≤ 38) : pow27Tbl39.getD k 0 = 27 ^ k := powTbl_eq 27 _ pow27Tbl39_list k hk
 
 private lemma sum_range_shift_ind (a k N : Nat) (hN : a + k < N) (f : Nat → ℝ) :
     (∑ q ∈ Finset.range (k + 1), f (a + q)) =
@@ -186,7 +186,7 @@ def sumH (d j0 j2 : Nat) (ts : List (SNat × Nat × Nat × Nat)) : SNat :=
         let ab2 := Nat.mul 2 (Nat.add a b)
         let j1 := Nat.sub (Nat.sub (Nat.mul 2 d) j0) j2
         if Nat.ble j2 a2 && Nat.ble j1 (Nat.sub ab2 j2) then
-          let w := Nat.mul (Nat.mul (pow7Tbl39.getD (Nat.mul 2 d) 0) (pow20Tbl39.getD (Nat.sub 38 (Nat.mul 2 d)) 0))
+          let w := Nat.mul (Nat.mul (pow8Tbl39.getD (Nat.mul 2 d) 0) (pow27Tbl39.getD (Nat.sub 38 (Nat.mul 2 d)) 0))
                            (Nat.mul (choose38 a2 j2) (choose38 (Nat.sub ab2 j2) j1))
           go rest (snatAdd acc (snatScaleN w c))
         else go rest acc
@@ -231,7 +231,7 @@ private lemma sumH_go_toReal (d j0 j2 : Nat) (hd : d ≤ 19) (hj : j0 + j2 ≤ 2
       (sumH.go d j0 j2 ts acc).toReal = acc.toReal +
         (ts.map fun (c, a, b, k) =>
           if a + b + k = d ∧ j2 ≤ 2 * a ∧ (2 * d - j0 - j2) ≤ 2 * (a + b) - j2 then
-            c.toReal * ((7 : ℝ) ^ (2 * d) * (20 : ℝ) ^ (38 - 2 * d)) *
+            c.toReal * ((8 : ℝ) ^ (2 * d) * (27 : ℝ) ^ (38 - 2 * d)) *
               ((Nat.choose (2 * a) j2 : Nat) : ℝ) *
               ((Nat.choose (2 * (a + b) - j2) (2 * d - j0 - j2) : Nat) : ℝ)
           else 0).sum
@@ -246,7 +246,7 @@ private lemma sumH_go_toReal (d j0 j2 : Nat) (hd : d ≤ 19) (hj : j0 + j2 ≤ 2
         have hb2 : Nat.ble (2 * d - j0 - j2) (2 * (a + b) - j2) = true := Nat.ble_eq.mpr hcond.2
         simp only [hb1, hb2, Bool.and_self, ↓reduceIte]
         rw [sumH_go_toReal d j0 j2 hd hj rest, snatAdd_toReal, snatScaleN_toReal]
-        rw [pow7Tbl39_getD (2 * d) (by omega), pow20Tbl39_getD (38 - 2 * d) (by omega),
+        rw [pow8Tbl39_getD (2 * d) (by omega), pow27Tbl39_getD (38 - 2 * d) (by omega),
             choose38_eq_choose (2 * a) j2 (by omega), choose38_eq_choose (2 * (a + b) - j2) _ (by omega)]
         simp only [hdeg, hcond.1, hcond.2, and_self, ↓reduceIte, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
         ring
@@ -339,7 +339,7 @@ theorem stage1_H_sound (H : List (List (List SNat))) (hH : ∀ d ∈ Finset.rang
       ∑ j0 ∈ Finset.range (2 * d + 1), ∑ j2 ∈ Finset.range (2 * d + 1 - j0),
         (getTri (H.getD d []) j0 j2).toReal * A ^ j0 * B ^ (2 * d - j0 - j2) * C ^ j2 =
     (flatMonoms.map fun (c, a, b, k) =>
-      c.toReal * (7 : ℝ) ^ (2 * (a + b + k)) * (20 : ℝ) ^ (38 - 2 * (a + b + k)) *
+      c.toReal * (8 : ℝ) ^ (2 * (a + b + k)) * (27 : ℝ) ^ (38 - 2 * (a + b + k)) *
         ((A + B + C) ^ (2 * a) * (A + B) ^ (2 * b) * A ^ (2 * k))).sum := by
   have hget : ∀ d ∈ Finset.range 20, ∀ j0 ∈ Finset.range (2 * d + 1), ∀ j2 ∈ Finset.range (2 * d + 1 - j0),
       (getTri (H.getD d []) j0 j2).toReal = (sumH d j0 j2 flatMonoms).toReal := by
@@ -362,7 +362,7 @@ theorem stage1_H_sound (H : List (List (List SNat))) (hH : ∀ d ∈ Finset.rang
   rw [hLHS]
   let termH : Nat → Nat → Nat → (SNat × Nat × Nat × Nat) → ℝ := fun d j0 j2 t =>
     if t.2.1 + t.2.2.1 + t.2.2.2 = d ∧ j2 ≤ 2 * t.2.1 ∧ 2 * d - j0 - j2 ≤ 2 * (t.2.1 + t.2.2.1) - j2 then
-      t.1.toReal * ((7 : ℝ) ^ (2 * d) * (20 : ℝ) ^ (38 - 2 * d)) *
+      t.1.toReal * ((8 : ℝ) ^ (2 * d) * (27 : ℝ) ^ (38 - 2 * d)) *
         ((Nat.choose (2 * t.2.1) j2 : Nat) : ℝ) *
         ((Nat.choose (2 * (t.2.1 + t.2.2.1) - j2) (2 * d - j0 - j2) : Nat) : ℝ)
     else 0
@@ -375,7 +375,7 @@ theorem stage1_H_sound (H : List (List (List SNat))) (hH : ∀ d ∈ Finset.rang
       (∑ d ∈ Finset.range 20, ∑ j0 ∈ Finset.range (2 * d + 1), ∑ j2 ∈ Finset.range (2 * d + 1 - j0),
         (ts.map (termH d j0 j2)).sum * A ^ j0 * B ^ (2 * d - j0 - j2) * C ^ j2) =
       (ts.map fun (c, a, b, k) =>
-        c.toReal * (7 : ℝ) ^ (2 * (a + b + k)) * (20 : ℝ) ^ (38 - 2 * (a + b + k)) *
+        c.toReal * (8 : ℝ) ^ (2 * (a + b + k)) * (27 : ℝ) ^ (38 - 2 * (a + b + k)) *
           ((A + B + C) ^ (2 * a) * (A + B) ^ (2 * b) * A ^ (2 * k))).sum := by
     intro ts hts
     induction ts with
@@ -913,11 +913,18 @@ def sumGR (G : List (List (List SNat))) (k3 S b : Nat) : SNat :=
       else acc
   go 0 (.p 0) G
 
-def checkGsplitLSlice (G : List (List (List SNat))) (k3 : Nat) : Bool :=
+def sumVecLL (vL : List SNat) (S c : Nat) : SNat :=
+  snatLoop (fun a => snatScaleN (choose38 a c) (vL.getD a (.p 0))) (Nat.add (Nat.sub S c) 1) c (.p 0)
+
+def sumVecLR (vL : List SNat) (S c : Nat) : SNat :=
+  snatLoop (fun a => snatScaleN (choose38 (Nat.sub S a) c) (vL.getD a (.p 0))) (Nat.add (Nat.sub S c) 1) 0 (.p 0)
+
+def checkGsplitL2Slice (G : List (List (List SNat))) (k3 : Nat) : Bool :=
   let maxS := Nat.sub 38 k3
   (List.range (Nat.add maxS 1)).all fun S =>
-    (List.range (Nat.add S 1)).all fun a =>
-      isNegSNat (sumGL G k3 S a)
+    let vL := (List.range (Nat.add S 1)).map fun a => sumGL G k3 S a
+    (List.range (Nat.add S 1)).all fun c =>
+      isNegSNat (sumVecLL vL S c) && isNegSNat (sumVecLR vL S c)
 
 def checkGsplitRSlice (G : List (List (List SNat))) (k3 : Nat) : Bool :=
   let maxS := Nat.sub 38 k3
@@ -1158,6 +1165,83 @@ private lemma splitR_1D (G : List (List (List SNat))) (hGlen : G.length = 39)
     split_ifs <;> ring
   rw [hL, hR, Finset.sum_comm]
 
+private lemma splitLL_1D (vL : List SNat) (S : Nat) (hS : S ≤ 38) (u' v' : ℝ) :
+    (∑ a ∈ Finset.range (S + 1), (vL.getD a (.p 0)).toReal * (u' + v') ^ a * v' ^ (S - a)) =
+    ∑ c ∈ Finset.range (S + 1), (sumVecLL vL S c).toReal * u' ^ c * v' ^ (S - c) := by
+  let F : Nat → Nat → ℝ := fun a c =>
+    if c ≤ a then
+      ((Nat.choose a c : Nat) : ℝ) * (vL.getD a (.p 0)).toReal * u' ^ c * v' ^ (S - c)
+    else 0
+  have hL : (∑ a ∈ Finset.range (S + 1), (vL.getD a (.p 0)).toReal * (u' + v') ^ a * v' ^ (S - a)) =
+      ∑ a ∈ Finset.range (S + 1), ∑ c ∈ Finset.range (S + 1), F a c := by
+    refine Finset.sum_congr rfl fun a ha => ?_
+    have ha' : a ≤ S := Nat.lt_succ_iff.mp (Finset.mem_range.mp ha)
+    rw [add_pow, Finset.mul_sum, Finset.sum_mul,
+        ← Finset.sum_subset (Finset.range_mono (by omega : a + 1 ≤ S + 1))]
+    · refine Finset.sum_congr rfl fun c hc => ?_
+      have hc' : c ≤ a := Nat.lt_succ_iff.mp (Finset.mem_range.mp hc)
+      simp only [F, hc', ↓reduceIte]
+      rw [show v' ^ (S - c) = v' ^ (a - c) * v' ^ (S - a) by rw [← pow_add]; congr 1; omega]; ring
+    · intro c _ hnm
+      have hnc : ¬(c ≤ a) := by intro h; exact hnm (Finset.mem_range.mpr (by omega))
+      simp only [F, hnc, ↓reduceIte]
+  have hR : (∑ c ∈ Finset.range (S + 1), (sumVecLL vL S c).toReal * u' ^ c * v' ^ (S - c)) =
+      ∑ c ∈ Finset.range (S + 1), ∑ a ∈ Finset.range (S + 1), F a c := by
+    refine Finset.sum_congr rfl fun c hc => ?_
+    have hc' : c ≤ S := Nat.lt_succ_iff.mp (Finset.mem_range.mp hc)
+    unfold sumVecLL
+    rw [snatLoop_toReal, snat_p0_toReal, zero_add, Nat.add_eq, Nat.sub_eq, Finset.sum_mul, Finset.sum_mul]
+    have hsh := sum_range_shift_ind c (S - c) (S + 1) (by omega) (fun a =>
+      ((Nat.choose a c : Nat) : ℝ) * (vL.getD a (.p 0)).toReal * u' ^ c * v' ^ (S - c))
+    have hterm : (∑ i ∈ Finset.range (S - c + 1),
+        (snatScaleN (choose38 (c + i) c) (vL.getD (c + i) (.p 0))).toReal * u' ^ c * v' ^ (S - c)) =
+        ∑ i ∈ Finset.range (S - c + 1),
+          ((Nat.choose (c + i) c : Nat) : ℝ) * (vL.getD (c + i) (.p 0)).toReal * u' ^ c * v' ^ (S - c) := by
+      refine Finset.sum_congr rfl fun i hi => ?_
+      have hi' : i ≤ S - c := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
+      rw [snatScaleN_toReal, choose38_eq_choose (c + i) c (by omega)]
+    rw [hterm, hsh]
+    refine Finset.sum_congr rfl fun a ha => ?_
+    have ha' : a ≤ S := Nat.lt_succ_iff.mp (Finset.mem_range.mp ha)
+    simp only [F]; split_ifs <;> first | rfl | omega
+  rw [hL, hR, Finset.sum_comm]
+
+private lemma splitLR_1D (vL : List SNat) (S : Nat) (hS : S ≤ 38) (u' v' : ℝ) :
+    (∑ a ∈ Finset.range (S + 1), (vL.getD a (.p 0)).toReal * u' ^ a * (u' + v') ^ (S - a)) =
+    ∑ c ∈ Finset.range (S + 1), (sumVecLR vL S c).toReal * v' ^ c * u' ^ (S - c) := by
+  let F : Nat → Nat → ℝ := fun a c =>
+    if a + c ≤ S then
+      ((Nat.choose (S - a) c : Nat) : ℝ) * (vL.getD a (.p 0)).toReal * v' ^ c * u' ^ (S - c)
+    else 0
+  have hL : (∑ a ∈ Finset.range (S + 1), (vL.getD a (.p 0)).toReal * u' ^ a * (u' + v') ^ (S - a)) =
+      ∑ a ∈ Finset.range (S + 1), ∑ c ∈ Finset.range (S + 1), F a c := by
+    refine Finset.sum_congr rfl fun a ha => ?_
+    have ha' : a ≤ S := Nat.lt_succ_iff.mp (Finset.mem_range.mp ha)
+    rw [show u' + v' = v' + u' by ring, add_pow, Finset.mul_sum,
+        ← Finset.sum_subset (Finset.range_mono (by omega : S - a + 1 ≤ S + 1))]
+    · refine Finset.sum_congr rfl fun c hc => ?_
+      have hc' : a + c ≤ S := by have := Finset.mem_range.mp hc; omega
+      simp only [F, hc', ↓reduceIte]
+      rw [show u' ^ (S - c) = u' ^ a * u' ^ (S - a - c) by rw [← pow_add]; congr 1; omega]; ring
+    · intro c _ hnm
+      have hnc : ¬(a + c ≤ S) := by intro h; exact hnm (Finset.mem_range.mpr (by omega))
+      simp only [F, hnc, ↓reduceIte]
+  have hR : (∑ c ∈ Finset.range (S + 1), (sumVecLR vL S c).toReal * v' ^ c * u' ^ (S - c)) =
+      ∑ c ∈ Finset.range (S + 1), ∑ a ∈ Finset.range (S + 1), F a c := by
+    refine Finset.sum_congr rfl fun c hc => ?_
+    have hc' : c ≤ S := Nat.lt_succ_iff.mp (Finset.mem_range.mp hc)
+    unfold sumVecLR
+    rw [snatLoop_toReal, snat_p0_toReal, zero_add, Nat.add_eq, Nat.sub_eq, Finset.sum_mul, Finset.sum_mul,
+        ← Finset.sum_subset (Finset.range_mono (by omega : S - c + 1 ≤ S + 1))]
+    · refine Finset.sum_congr rfl fun a ha => ?_
+      have ha' : a + c ≤ S := by have := Finset.mem_range.mp ha; omega
+      rw [Nat.zero_add, snatScaleN_toReal, Nat.sub_eq, choose38_eq_choose (S - a) c (by omega)]
+      simp only [F, ha', ↓reduceIte]
+    · intro a _ hnm
+      have hnc : ¬(a + c ≤ S) := by intro h; exact hnm (Finset.mem_range.mpr (by omega))
+      simp only [F, hnc, ↓reduceIte]
+  rw [hL, hR, Finset.sum_comm]
+
 private lemma sum_pow38_pos {a b c d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
     (hpos : 0 < a + b + c + d) : 0 < (a ^ 38 + (b ^ 38 + c ^ 38)) + d ^ 38 := by
   have hp0 : 0 ≤ a ^ 38 := pow_nonneg ha 38
@@ -1221,9 +1305,10 @@ private lemma simplex_monom_sum38_pos {l0 x y l3 : ℝ}
   have hone : 0 < (l0 ^ 38 + (x ^ 38 + y ^ 38)) + l3 ^ 38 := sum_pow38_pos hl0 hx hy hl3 hpos
   linarith
 
-/-! ### Master Chart 2 Negativity Theorem (Exact 1-Split on `(λ1, λ2)`) -/
+/-! ### Master Chart 2 Negativity Theorem (Exact 2-Split on `(λ1, λ2)`) -/
 
-theorem chart2_neg_of_simplex_1split_cert
+set_option maxHeartbeats 800000 in
+theorem chart2_neg_of_simplex_2split_cert
     (H : List (List (List SNat))) (hHlen : H.length = 20)
     (hH : ∀ d ∈ Finset.range 20, checkHSlice d (H.getD d []) = true)
     (M1 M2 M3 M4a : Nat → List (List SNat))
@@ -1233,15 +1318,15 @@ theorem chart2_neg_of_simplex_1split_cert
     (hM3 : ∀ m ∈ Finset.range 39, checkM2toM3 (38 - m) (M2 m) (M3 m) = true)
     (hM4 : ∀ m ∈ Finset.range 39, checkM3toM4a (38 - m) (M3 m) (M4a m) = true)
     (hG  : ∀ m ∈ Finset.range 39, checkM4atoG (38 - m) (M4a m) (G.getD m []) = true)
-    (hGL : ∀ k3 ∈ Finset.range 39, checkGsplitLSlice G k3 = true)
+    (hGL2 : ∀ k3 ∈ Finset.range 39, checkGsplitL2Slice G k3 = true)
     (hGR : ∀ k3 ∈ Finset.range 39, checkGsplitRSlice G k3 = true)
     {y0 y1 y2 : ℝ} (_hy2 : 0 ≤ y2) (hy12 : y2 ≤ y1) (hy01 : y1 ≤ y0)
-    (hbelow : y0 ≤ (21 : ℝ) / 10) (hsum : (21 : ℝ) / 5 ≤ y0 + y1 + y2) :
+    (hbelow : y0 ≤ (16 : ℝ) / 9) (hsum : (32 : ℝ) / 9 ≤ y0 + y1 + y2) :
     P_monom_scaled y0 y1 y2 < 0 := by
-  set l0 : ℝ := (10 * (y0 + y1 + y2) - 42) / 21
-  set l1 : ℝ := (21 - 10 * y0) / 7
-  set l2 : ℝ := 10 * (y1 - y2) / 21
-  set l3 : ℝ := 20 * (y0 - y1) / 21
+  set l0 : ℝ := (9 * (y0 + y1 + y2) - 32) / 16
+  set l1 : ℝ := (48 - 27 * y0) / 16
+  set l2 : ℝ := 9 * (y1 - y2) / 16
+  set l3 : ℝ := 9 * (y0 - y1) / 8
   have hl0 : 0 ≤ l0 := by simp only [l0]; linarith
   have hl1 : 0 ≤ l1 := by simp only [l1]; linarith
   have hl2 : 0 ≤ l2 := by simp only [l2]; linarith
@@ -1254,19 +1339,19 @@ theorem chart2_neg_of_simplex_1split_cert
   set B : ℝ := 6 * l2
   set C : ℝ := 3 * l3
   have hWl2 : W + l2 = 1 := by simp only [W, U]; linarith
-  have hy0_eq : 20 * y0 = 7 * (A + B + C) := by simp only [A, B, C, X, l0, l1, l2, l3]; ring
-  have hy1_eq : 20 * y1 = 7 * (A + B) := by simp only [A, B, X, l0, l1, l2, l3]; ring
-  have hy2_eq : 20 * y2 = 7 * A := by simp only [A, X, l0, l1, l3]; ring
-  have h20P : (20 : ℝ) ^ 38 * P_monom_scaled y0 y1 y2 =
+  have hy0_eq : 27 * y0 = 8 * (A + B + C) := by simp only [A, B, C, X, l0, l1, l2, l3]; ring
+  have hy1_eq : 27 * y1 = 8 * (A + B) := by simp only [A, B, X, l0, l1, l2, l3]; ring
+  have hy2_eq : 27 * y2 = 8 * A := by simp only [A, X, l0, l1, l3]; ring
+  have h27P : (27 : ℝ) ^ 38 * P_monom_scaled y0 y1 y2 =
       (flatMonoms.map fun (c, a, b, k) =>
-        c.toReal * (7 : ℝ) ^ (2 * (a + b + k)) * (20 : ℝ) ^ (38 - 2 * (a + b + k)) *
+        c.toReal * (8 : ℝ) ^ (2 * (a + b + k)) * (27 : ℝ) ^ (38 - 2 * (a + b + k)) *
           ((A + B + C) ^ (2 * a) * (A + B) ^ (2 * b) * A ^ (2 * k))).sum := by
     rw [← flatMonoms_eval_eq y0 y1 y2]
     have hmul_sum : ∀ (l : List (SNat × Nat × Nat × Nat)),
         (∀ t ∈ l, t.2.1 + t.2.2.1 + t.2.2.2 ≤ 19) →
-        (20 : ℝ) ^ 38 * (l.map fun (c, a, b, k) => c.toReal * (y0 ^ 2) ^ a * (y1 ^ 2) ^ b * (y2 ^ 2) ^ k).sum =
+        (27 : ℝ) ^ 38 * (l.map fun (c, a, b, k) => c.toReal * (y0 ^ 2) ^ a * (y1 ^ 2) ^ b * (y2 ^ 2) ^ k).sum =
         (l.map fun (c, a, b, k) =>
-          c.toReal * (7 : ℝ) ^ (2 * (a + b + k)) * (20 : ℝ) ^ (38 - 2 * (a + b + k)) *
+          c.toReal * (8 : ℝ) ^ (2 * (a + b + k)) * (27 : ℝ) ^ (38 - 2 * (a + b + k)) *
             ((A + B + C) ^ (2 * a) * (A + B) ^ (2 * b) * A ^ (2 * k))).sum := by
       intro l hl
       induction l with
@@ -1277,32 +1362,32 @@ theorem chart2_neg_of_simplex_1split_cert
         rw [List.map_cons, List.map_cons, List.sum_cons, List.sum_cons, mul_add,
             ih (fun s hs => hl s (List.mem_cons_of_mem _ hs))]
         congr 1; dsimp only
-        have h20_split : (20 : ℝ) ^ 38 = (20 : ℝ) ^ (38 - 2 * (a + b + k)) *
-            ((20 : ℝ) ^ (2 * a) * (20 : ℝ) ^ (2 * b) * (20 : ℝ) ^ (2 * k)) := by
+        have h27_split : (27 : ℝ) ^ 38 = (27 : ℝ) ^ (38 - 2 * (a + b + k)) *
+            ((27 : ℝ) ^ (2 * a) * (27 : ℝ) ^ (2 * b) * (27 : ℝ) ^ (2 * k)) := by
           rw [← pow_add, ← pow_add, ← pow_add]; congr 1; omega
-        have h7_split : (7 : ℝ) ^ (2 * (a + b + k)) =
-            (7 : ℝ) ^ (2 * a) * (7 : ℝ) ^ (2 * b) * (7 : ℝ) ^ (2 * k) := by
+        have h8_split : (8 : ℝ) ^ (2 * (a + b + k)) =
+            (8 : ℝ) ^ (2 * a) * (8 : ℝ) ^ (2 * b) * (8 : ℝ) ^ (2 * k) := by
           rw [← pow_add, ← pow_add]; congr 1; omega
-        rw [h20_split, h7_split, ← pow_mul, ← pow_mul, ← pow_mul]
-        calc (20 : ℝ) ^ (38 - 2 * (a + b + k)) * ((20 : ℝ) ^ (2 * a) * (20 : ℝ) ^ (2 * b) * (20 : ℝ) ^ (2 * k)) *
+        rw [h27_split, h8_split, ← pow_mul, ← pow_mul, ← pow_mul]
+        calc (27 : ℝ) ^ (38 - 2 * (a + b + k)) * ((27 : ℝ) ^ (2 * a) * (27 : ℝ) ^ (2 * b) * (27 : ℝ) ^ (2 * k)) *
               (c.toReal * y0 ^ (2 * a) * y1 ^ (2 * b) * y2 ^ (2 * k))
-            = c.toReal * (20 : ℝ) ^ (38 - 2 * (a + b + k)) *
-                ((20 * y0) ^ (2 * a) * (20 * y1) ^ (2 * b) * (20 * y2) ^ (2 * k)) := by
+            = c.toReal * (27 : ℝ) ^ (38 - 2 * (a + b + k)) *
+                ((27 * y0) ^ (2 * a) * (27 * y1) ^ (2 * b) * (27 * y2) ^ (2 * k)) := by
               rw [mul_pow, mul_pow, mul_pow]; ring
-          _ = c.toReal * (20 : ℝ) ^ (38 - 2 * (a + b + k)) *
-                ((7 * (A + B + C)) ^ (2 * a) * (7 * (A + B)) ^ (2 * b) * (7 * A) ^ (2 * k)) := by
+          _ = c.toReal * (27 : ℝ) ^ (38 - 2 * (a + b + k)) *
+                ((8 * (A + B + C)) ^ (2 * a) * (8 * (A + B)) ^ (2 * b) * (8 * A) ^ (2 * k)) := by
               rw [hy0_eq, hy1_eq, hy2_eq]
-          _ = c.toReal * ((7 : ℝ) ^ (2 * a) * (7 : ℝ) ^ (2 * b) * (7 : ℝ) ^ (2 * k)) *
-                (20 : ℝ) ^ (38 - 2 * (a + b + k)) *
+          _ = c.toReal * ((8 : ℝ) ^ (2 * a) * (8 : ℝ) ^ (2 * b) * (8 : ℝ) ^ (2 * k)) *
+                (27 : ℝ) ^ (38 - 2 * (a + b + k)) *
                 ((A + B + C) ^ (2 * a) * (A + B) ^ (2 * b) * A ^ (2 * k)) := by
               rw [mul_pow, mul_pow, mul_pow]; ring
     exact hmul_sum flatMonoms flatMonoms_deg19
-  have hG_eq : (20 : ℝ) ^ 38 * P_monom_scaled y0 y1 y2 =
+  have hG_eq : (27 : ℝ) ^ 38 * P_monom_scaled y0 y1 y2 =
       ∑ k3 ∈ Finset.range 39, l3 ^ k3 *
         ∑ S ∈ Finset.range (39 - k3), l0 ^ (38 - k3 - S) *
           ∑ m ∈ Finset.range (S + 1),
             (getTri (G.getD m []) k3 (S - m)).toReal * l1 ^ (S - m) * l2 ^ m := by
-    rw [h20P, ← stage1_H_sound H hH A B C W l2 hWl2, stage2_M1_sound H hHlen M1 hM1 A C W l2]
+    rw [h27P, ← stage1_H_sound H hH A B C W l2 hWl2, stage2_M1_sound H hHlen M1 hM1 A C W l2]
     have hstage345 :
         (∑ m ∈ Finset.range 39, l2 ^ m *
           ∑ j0 ∈ Finset.range (39 - m), ∑ j2 ∈ Finset.range (39 - m - j0),
@@ -1322,38 +1407,90 @@ theorem chart2_neg_of_simplex_1split_cert
       exact stage5_G_eq_slice (38 - m) hrem (M3 m) (M4a m) (G.getD m []) (hM4 m hm) (hG m hm) l0 l1 l3
     rw [hstage345]
     exact reidx_G_to_k3_S_m G l0 l1 l2 l3
-  have hprod_neg : (20 : ℝ) ^ 38 * P_monom_scaled y0 y1 y2 < 0 := by
+  have hprod_neg : (27 : ℝ) ^ 38 * P_monom_scaled y0 y1 y2 < 0 := by
     by_cases h12 : l2 ≤ l1
     · set u : ℝ := l1 - l2
       set v : ℝ := l2
       have hu : 0 ≤ u := by simp only [u]; linarith
       have hv : 0 ≤ v := hl2
       have hl1_eq : l1 = u + v := by simp only [u, v]; ring
-      have hl2_eq : l2 = v := rfl
-      have hsum_pos : 0 < l0 + u + v + l3 := by simp only [u, v]; linarith
-      have hle : (20 : ℝ) ^ 38 * P_monom_scaled y0 y1 y2 ≤
-          -(∑ k3 ∈ Finset.range 39, l3 ^ k3 *
-            ∑ S ∈ Finset.range (39 - k3), l0 ^ (38 - k3 - S) *
-              ∑ a ∈ Finset.range (S + 1), u ^ a * v ^ (S - a)) := by
-        rw [hG_eq, hl1_eq, ← Finset.sum_neg_distrib]
-        refine Finset.sum_le_sum fun k3 hk3 => ?_
-        have hk3' : k3 ≤ 38 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk3)
-        have hchk := hGL k3 hk3
-        simp only [checkGsplitLSlice, List.all_eq_true, List.mem_range, Nat.add_eq, Nat.sub_eq] at hchk
-        rw [← mul_neg]
-        refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hl3 k3)
-        rw [← Finset.sum_neg_distrib]
-        refine Finset.sum_le_sum fun S hS => ?_
-        have hS' : S ≤ 38 - k3 := by have := Finset.mem_range.mp hS; omega
-        rw [← mul_neg]
-        refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hl0 _)
-        rw [splitL_1D G hGlen k3 S (by omega) u v, ← Finset.sum_neg_distrib]
-        refine Finset.sum_le_sum fun a ha => ?_
-        have ha' : a ≤ S := Nat.lt_succ_iff.mp (Finset.mem_range.mp ha)
-        have hneg : (sumGL G k3 S a).toReal ≤ -1 := isNegSNat_sound _ (hchk S (by omega) a (by omega))
-        have hmon : 0 ≤ u ^ a * v ^ (S - a) := mul_nonneg (pow_nonneg hu a) (pow_nonneg hv _)
-        nlinarith
-      exact lt_of_le_of_lt hle (neg_lt_zero.mpr (simplex_monom_sum38_pos hl0 hu hv hl3 hsum_pos))
+      have hvL_get : ∀ (k3 S a : Nat), a < S + 1 →
+          (((List.range (Nat.add S 1)).map fun i => sumGL G k3 S i).getD a (.p 0)) = sumGL G k3 S a := by
+        intro k3 S a ha
+        rw [List.getD_eq_getElem?_getD, List.getElem?_map,
+            List.getElem?_range (by simpa [Nat.add_eq] using ha), Option.map_some, Option.getD_some]
+      by_cases huv : v ≤ u
+      · set u' : ℝ := u - v
+        set v' : ℝ := v
+        have hu' : 0 ≤ u' := by simp only [u']; linarith
+        have hv' : 0 ≤ v' := hv
+        have hu_eq : u = u' + v' := by simp only [u', v']; ring
+        have hsum_pos : 0 < l0 + u' + v' + l3 := by simp only [u', v', u, v]; linarith
+        have hle : (27 : ℝ) ^ 38 * P_monom_scaled y0 y1 y2 ≤
+            -(∑ k3 ∈ Finset.range 39, l3 ^ k3 *
+              ∑ S ∈ Finset.range (39 - k3), l0 ^ (38 - k3 - S) *
+                ∑ c ∈ Finset.range (S + 1), u' ^ c * v' ^ (S - c)) := by
+          rw [hG_eq, hl1_eq, ← Finset.sum_neg_distrib]
+          refine Finset.sum_le_sum fun k3 hk3 => ?_
+          have hk3' : k3 ≤ 38 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk3)
+          have hchk := hGL2 k3 hk3
+          simp only [checkGsplitL2Slice, List.all_eq_true, List.mem_range, Bool.and_eq_true, Nat.add_eq, Nat.sub_eq] at hchk
+          rw [← mul_neg]
+          refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hl3 k3)
+          rw [← Finset.sum_neg_distrib]
+          refine Finset.sum_le_sum fun S hS => ?_
+          have hS' : S ≤ 38 - k3 := by have := Finset.mem_range.mp hS; omega
+          rw [← mul_neg]
+          refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hl0 _)
+          rw [splitL_1D G hGlen k3 S (by omega) u v, hu_eq]
+          let vL := (List.range (Nat.add S 1)).map fun a => sumGL G k3 S a
+          have hcongr : (∑ a ∈ Finset.range (S + 1), (sumGL G k3 S a).toReal * (u' + v') ^ a * v' ^ (S - a)) =
+              ∑ a ∈ Finset.range (S + 1), (vL.getD a (.p 0)).toReal * (u' + v') ^ a * v' ^ (S - a) := by
+            refine Finset.sum_congr rfl fun a ha => ?_
+            rw [hvL_get k3 S a (Finset.mem_range.mp ha)]
+          rw [hcongr, splitLL_1D vL S (by omega) u' v', ← Finset.sum_neg_distrib]
+          refine Finset.sum_le_sum fun c hc => ?_
+          have hc' : c ≤ S := Nat.lt_succ_iff.mp (Finset.mem_range.mp hc)
+          have hneg : (sumVecLL vL S c).toReal ≤ -1 := isNegSNat_sound _ (hchk S (by omega) c (by omega)).1
+          have hmon : 0 ≤ u' ^ c * v' ^ (S - c) := mul_nonneg (pow_nonneg hu' c) (pow_nonneg hv' _)
+          simpa only [mul_assoc, neg_one_mul] using mul_le_mul_of_nonneg_right hneg hmon
+        exact lt_of_le_of_lt hle (neg_lt_zero.mpr (simplex_monom_sum38_pos hl0 hu' hv' hl3 hsum_pos))
+      · have hvu : u ≤ v := le_of_not_ge huv
+        set u' : ℝ := u
+        set v' : ℝ := v - u
+        have hu' : 0 ≤ u' := hu
+        have hv' : 0 ≤ v' := by simp only [v']; linarith
+        have hv_eq : v = u' + v' := by simp only [u', v']; ring
+        have hsum_pos : 0 < l0 + v' + u' + l3 := by simp only [u', v', u, v]; linarith
+        have hle : (27 : ℝ) ^ 38 * P_monom_scaled y0 y1 y2 ≤
+            -(∑ k3 ∈ Finset.range 39, l3 ^ k3 *
+              ∑ S ∈ Finset.range (39 - k3), l0 ^ (38 - k3 - S) *
+                ∑ c ∈ Finset.range (S + 1), v' ^ c * u' ^ (S - c)) := by
+          rw [hG_eq, hl1_eq, ← Finset.sum_neg_distrib]
+          refine Finset.sum_le_sum fun k3 hk3 => ?_
+          have hk3' : k3 ≤ 38 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk3)
+          have hchk := hGL2 k3 hk3
+          simp only [checkGsplitL2Slice, List.all_eq_true, List.mem_range, Bool.and_eq_true, Nat.add_eq, Nat.sub_eq] at hchk
+          rw [← mul_neg]
+          refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hl3 k3)
+          rw [← Finset.sum_neg_distrib]
+          refine Finset.sum_le_sum fun S hS => ?_
+          have hS' : S ≤ 38 - k3 := by have := Finset.mem_range.mp hS; omega
+          rw [← mul_neg]
+          refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hl0 _)
+          rw [splitL_1D G hGlen k3 S (by omega) u v, hv_eq]
+          let vL := (List.range (Nat.add S 1)).map fun a => sumGL G k3 S a
+          have hcongr : (∑ a ∈ Finset.range (S + 1), (sumGL G k3 S a).toReal * u' ^ a * (u' + v') ^ (S - a)) =
+              ∑ a ∈ Finset.range (S + 1), (vL.getD a (.p 0)).toReal * u' ^ a * (u' + v') ^ (S - a) := by
+            refine Finset.sum_congr rfl fun a ha => ?_
+            rw [hvL_get k3 S a (Finset.mem_range.mp ha)]
+          rw [hcongr, splitLR_1D vL S (by omega) u' v', ← Finset.sum_neg_distrib]
+          refine Finset.sum_le_sum fun c hc => ?_
+          have hc' : c ≤ S := Nat.lt_succ_iff.mp (Finset.mem_range.mp hc)
+          have hneg : (sumVecLR vL S c).toReal ≤ -1 := isNegSNat_sound _ (hchk S (by omega) c (by omega)).2
+          have hmon : 0 ≤ v' ^ c * u' ^ (S - c) := mul_nonneg (pow_nonneg hv' c) (pow_nonneg hu' _)
+          simpa only [mul_assoc, neg_one_mul] using mul_le_mul_of_nonneg_right hneg hmon
+        exact lt_of_le_of_lt hle (neg_lt_zero.mpr (simplex_monom_sum38_pos hl0 hv' hu' hl3 hsum_pos))
     · have h21 : l1 ≤ l2 := le_of_not_ge h12
       set u : ℝ := l1
       set v : ℝ := l2 - l1
@@ -1362,7 +1499,7 @@ theorem chart2_neg_of_simplex_1split_cert
       have hl1_eq : l1 = u := rfl
       have hl2_eq : l2 = u + v := by simp only [u, v]; ring
       have hsum_pos : 0 < l0 + v + u + l3 := by simp only [u, v]; linarith
-      have hle : (20 : ℝ) ^ 38 * P_monom_scaled y0 y1 y2 ≤
+      have hle : (27 : ℝ) ^ 38 * P_monom_scaled y0 y1 y2 ≤
           -(∑ k3 ∈ Finset.range 39, l3 ^ k3 *
             ∑ S ∈ Finset.range (39 - k3), l0 ^ (38 - k3 - S) *
               ∑ b ∈ Finset.range (S + 1), v ^ b * u ^ (S - b)) := by
@@ -1383,9 +1520,9 @@ theorem chart2_neg_of_simplex_1split_cert
         have hb' : b ≤ S := Nat.lt_succ_iff.mp (Finset.mem_range.mp hb)
         have hneg : (sumGR G k3 S b).toReal ≤ -1 := isNegSNat_sound _ (hchk S (by omega) b (by omega))
         have hmon : 0 ≤ v ^ b * u ^ (S - b) := mul_nonneg (pow_nonneg hv b) (pow_nonneg hu _)
-        nlinarith
+        simpa only [mul_assoc, neg_one_mul] using mul_le_mul_of_nonneg_right hneg hmon
       exact lt_of_le_of_lt hle (neg_lt_zero.mpr (simplex_monom_sum38_pos hl0 hv hu hl3 hsum_pos))
-  have h20_pos : (0 : ℝ) < (20 : ℝ) ^ 38 := by positivity
-  exact (mul_neg_iff.mp hprod_neg).resolve_right (fun h => not_lt.mpr h20_pos.le h.1) |>.2
+  have h27_pos : (0 : ℝ) < (27 : ℝ) ^ 38 := by positivity
+  exact (mul_neg_iff.mp hprod_neg).resolve_right (fun h => not_lt.mpr h27_pos.le h.1) |>.2
 
 end Tet
